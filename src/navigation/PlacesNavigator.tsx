@@ -1,8 +1,7 @@
 import CustomIcon from 'src/components/ui/CustomIcon';
 import { COLORS } from 'src/constants/colors';
-import PlaceDetailScreen from 'src/screens/Place/PlaceDetailScreen';
-import PlaceScreen from 'src/screens/Place/PlaceScreen';
-import { PlacesStack } from 'src/types/navigation';
+import { PlaceDetailScreen, PlaceScreen } from 'src/screens/Place';
+import { PlacesStack } from 'src/types';
 
 const PlacesNavigator = () => {
   return (

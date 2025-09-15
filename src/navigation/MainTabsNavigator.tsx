@@ -1,11 +1,11 @@
 import React from 'react';
 
-import CustomTabBar from 'src/components/ui/CustomTabBar';
+import { CustomTabBar } from 'src/components';
 import FactsScreen from 'src/screens/Facts/FactsScreen';
 import HomeScreen from 'src/screens/Home/HomeScreen';
 import InfoScreen from 'src/screens/Info/InfoScreen';
 import SavedScreen from 'src/screens/Saved/SavedScreen';
-import { MainTabs } from 'src/types/navigation';
+import { MainTabs } from 'src/types';
 
 import PlacesNavigator from './PlacesNavigator';
 

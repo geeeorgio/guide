@@ -4,7 +4,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 import { COLORS } from 'src/constants/colors';
-import type { Place } from 'src/types/api';
+import type { Place } from 'src/types/api/api';
 import type { PlacesStackNavigationProp } from 'src/types/navigation';
 
 import CustomButton from './CustomButton';

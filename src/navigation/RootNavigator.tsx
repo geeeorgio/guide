@@ -1,5 +1,5 @@
 import Layout from 'src/components/layout/Layout';
-import { RootStack } from 'src/types/navigation';
+import { RootStack } from 'src/types';
 
 import MainTabsNavigator from './MainTabsNavigator';
 

@@ -1,7 +1,6 @@
 import { COLORS } from 'src/constants/colors';
-import MaterialDetails from 'src/screens/Place/MaterialDetails';
-import MaterialFacts from 'src/screens/Place/MaterialFacts';
-import { MaterialTab } from 'src/types/navigation';
+import { MaterialDetails, MaterialFacts } from 'src/screens/Place';
+import { MaterialTab } from 'src/types';
 
 interface MaterialTabsProps {
   description: string;

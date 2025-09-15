@@ -1,8 +1,10 @@
-import OnboardingScreen from 'src/screens/Onboarding/OnboardingScreen';
-import OnboardingScreen1 from 'src/screens/Onboarding/OnboardingScreen1';
-import OnboardingScreen2 from 'src/screens/Onboarding/OnboardingScreen2';
-import OnboardingScreen3 from 'src/screens/Onboarding/OnboardingScreen3';
-import { OnboardingStack } from 'src/types/navigation';
+import {
+  OnboardingScreen,
+  OnboardingScreen1,
+  OnboardingScreen2,
+  OnboardingScreen3,
+} from 'src/screens/Onboarding';
+import { OnboardingStack } from 'src/types';
 
 const OnboardingNavigator = () => {
   return (

@@ -1,41 +1,20 @@
 import React from 'react';
-import { Share, View } from 'react-native';
+import { View } from 'react-native';
 
-import CustomButton from 'src/components/ui/CustomButton';
-import CustomIcon from 'src/components/ui/CustomIcon';
-import CustomText from 'src/components/ui/CustomText';
-import GradientContainer from 'src/components/ui/GradientContainer';
-import InfoPannel from 'src/components/ui/InfoPannel';
+import {
+  CustomButton,
+  CustomIcon,
+  CustomText,
+  GradientContainer,
+  InfoPannel,
+} from 'src/components';
 import { COLORS } from 'src/constants/colors';
+import { handleShare } from 'src/utils/handleShare';
 
 import { styles } from './styles';
 
 const InfoScreen = () => {
-  const onShare = async () => {
-    try {
-      const result = await Share.share({
-        message: 'Look what i got!',
-        url: 'https://example.com',
-        title: 'Share link',
-      });
-
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-          console.log('Shared with', result.activityType);
-        } else {
-          console.log('Shared!');
-        }
-      } else if (result.action === Share.dismissedAction) {
-        console.log('Closed share window');
-      }
-    } catch (error: unknown) {
-      if (error instanceof Error) {
-        console.error(error.message);
-      } else {
-        console.error(error);
-      }
-    }
-  };
+  const onShare = () => handleShare();
 
   return (
     <View style={styles.container}>

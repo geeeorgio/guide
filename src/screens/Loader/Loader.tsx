@@ -1,7 +1,9 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
-import LogoImg from 'src/components/ui/LogoImg';
+import { LogoImg } from 'src/components';
+
+import { styles } from './styles';
 
 const Loader = () => {
   return (
@@ -12,9 +14,3 @@ const Loader = () => {
 };
 
 export default Loader;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});

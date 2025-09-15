@@ -7,8 +7,7 @@ import { PlatformPressable } from '@react-navigation/elements';
 import { COLORS } from 'src/constants/colors';
 import { ICONS } from 'src/constants/icons';
 
-import CustomIcon from '../ui/CustomIcon';
-
+import CustomIcon from './CustomIcon';
 import GradientContainer from './GradientContainer';
 
 const CustomTabBar = ({

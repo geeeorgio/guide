@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { RouteProp } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
 
-import type { MaterialParamsList } from 'src/types/navigation';
+import type { MaterialParamsList } from 'src/types';
 
 type MaterialFactsRoteProps = RouteProp<MaterialParamsList, 'Fact'>;
 

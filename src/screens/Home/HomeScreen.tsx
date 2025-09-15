@@ -1,9 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 
-import CustomText from 'src/components/ui/CustomText';
-import GradientContainer from 'src/components/ui/GradientContainer';
-import GuidePannel from 'src/components/ui/GuidePannel';
+import { CustomText, GradientContainer, GuidePannel } from 'src/components';
 
 import { styles } from './styles';
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { COLORS } from 'src/constants/colors';
-import type { Place } from 'src/types/api';
+import type { Place } from 'src/types';
 
 import CustomIcon from './CustomIcon';
 

@@ -1,14 +1,14 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+
+import { styles } from './styles';
 
 const SavedScreen = () => {
   return (
-    <View>
+    <View style={styles.container}>
       <Text>SavedScreen</Text>
     </View>
   );
 };
 
 export default SavedScreen;
-
-const styles = StyleSheet.create({});

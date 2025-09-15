@@ -4,10 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import type { RouteProp } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
 
-import CustomButton from 'src/components/ui/CustomButton';
-import CustomIcon from 'src/components/ui/CustomIcon';
-import CustomText from 'src/components/ui/CustomText';
-import type { MaterialParamsList } from 'src/types/navigation';
+import { CustomButton, CustomIcon, CustomText } from 'src/components';
+import type { MaterialParamsList } from 'src/types';
 
 type MaterialDetailsRoteProp = RouteProp<MaterialParamsList, 'Details'>;
 
