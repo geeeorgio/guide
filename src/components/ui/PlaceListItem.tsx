@@ -4,8 +4,8 @@ import { Image, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 import { COLORS } from 'src/constants/colors';
-import type { Place } from 'src/types/api/api';
-import type { PlacesStackNavigationProp } from 'src/types/navigation';
+import type { Place } from 'src/types';
+import type { MainStackProp } from 'src/types/navigation/bottom';
 
 import CustomButton from './CustomButton';
 import CustomText from './CustomText';
@@ -17,10 +17,13 @@ interface PlaceListItemProps {
 }
 
 const PlaceListItem = ({ item }: PlaceListItemProps) => {
-  const navigation = useNavigation<PlacesStackNavigationProp>();
+  const navigation = useNavigation<MainStackProp>();
 
   const handleOpen = (id: string) => {
-    navigation.navigate('PlaceDetailScreen', { id });
+    navigation.navigate('PlaceScreen', {
+      screen: 'PlaceDetailScreen',
+      params: { id: id },
+    });
   };
 
   return (
@@ -29,7 +32,7 @@ const PlaceListItem = ({ item }: PlaceListItemProps) => {
         <View style={styles.imgWrapper}>
           <Image
             style={styles.img}
-            source={require('../../assets/images/places/ChampagneTaittinger.png')}
+            source={require('src/assets/images/places/MaisonVeuveClicquot.png')}
             resizeMode="cover"
           />
         </View>

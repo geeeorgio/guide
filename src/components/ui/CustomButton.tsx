@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     shadowColor: COLORS.shadow,
     shadowOffset: {
       width: 0,
-      height: 12,
+      height: 10,
     },
     shadowOpacity: 0.44,
     shadowRadius: 6.27,
@@ -71,6 +71,6 @@ const styles = StyleSheet.create({
   },
   secondary: {
     backgroundColor: COLORS.white,
-    borderRadius: 21,
+    borderRadius: 15,
   },
 });

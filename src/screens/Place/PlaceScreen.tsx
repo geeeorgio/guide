@@ -1,9 +1,12 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useSelector } from 'react-redux';
 
 import { CustomText, GuidePannel, PlacesList } from 'src/components';
+import { selectPlaces } from 'src/redux/slices/places/selectors';
 
 const PlaceScreen = () => {
+  const placesList = useSelector(selectPlaces);
   return (
     <View style={styles.container}>
       <GuidePannel>
@@ -13,7 +16,7 @@ const PlaceScreen = () => {
       </GuidePannel>
 
       <CustomText extraStyle={styles.header}>Recomended place</CustomText>
-      <PlacesList />
+      <PlacesList places={placesList} />
     </View>
   );
 };

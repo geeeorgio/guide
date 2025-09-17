@@ -1,9 +1,16 @@
 import type { MaterialTopTabNavigationProp } from '@react-navigation/material-top-tabs';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 
+import type Place from '../api/api';
+
 export type MaterialParamsList = {
-  Details: { description: string };
-  Fact: { funFact?: string; interestingFact?: string };
+  Details: {
+    place: Place;
+  };
+  Fact: {
+    funFact?: string;
+    interestingFact?: string;
+  };
 };
 
 export type MaterialNavigationProp = MaterialTopTabNavigationProp<

@@ -1,45 +1,33 @@
-import { COLORS } from 'src/constants/colors';
+import { CustomMaterialBar } from 'src/components';
 import { MaterialDetails, MaterialFacts } from 'src/screens/Place';
+import type { Place } from 'src/types';
 import { MaterialTab } from 'src/types';
 
 interface MaterialTabsProps {
-  description: string;
+  place: Place;
   interestingFact?: string;
   funFact?: string;
 }
 
 const MaterialTabs = ({
-  description,
+  place,
   interestingFact,
   funFact,
 }: MaterialTabsProps) => {
   return (
     <MaterialTab.Navigator
-      screenOptions={{
-        tabBarActiveTintColor: COLORS.white,
-        tabBarInactiveTintColor: COLORS.lightGray,
-        tabBarIndicatorStyle: {
-          backgroundColor: COLORS.accent,
-          height: 3,
-        },
-        tabBarLabelStyle: {
-          fontWeight: 'bold',
-          fontSize: 16,
-        },
-        tabBarStyle: {
-          backgroundColor: 'transparent',
-        },
-      }}
+      screenOptions={{ sceneStyle: { backgroundColor: 'transparent' } }}
+      tabBar={(props) => <CustomMaterialBar {...props} />}
     >
       <MaterialTab.Screen
         name="Details"
         options={{ title: 'Description' }}
         component={MaterialDetails}
-        initialParams={{ description }}
+        initialParams={{ place }}
       />
       <MaterialTab.Screen
         name="Fact"
-        options={{ title: 'Facts' }}
+        options={{ title: funFact ? 'Fun fact' : 'Interesting fact' }}
         component={MaterialFacts}
         initialParams={{ funFact, interestingFact }}
       />

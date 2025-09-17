@@ -6845,10 +6845,10 @@ react-native-linear-gradient@^2.8.3:
   resolved "https://registry.yarnpkg.com/react-native-linear-gradient/-/react-native-linear-gradient-2.8.3.tgz#9a116649f86d74747304ee13db325e20b21e564f"
   integrity sha512-KflAXZcEg54PXkLyflaSZQ3PJp4uC4whM7nT/Uot9m0e/qxFV3p6uor1983D1YOBJbJN7rrWdqIjq0T42jOJyA==
 
-react-native-maps@^1.26.1:
-  version "1.26.1"
-  resolved "https://registry.yarnpkg.com/react-native-maps/-/react-native-maps-1.26.1.tgz#d157a5db908d14e1c5fd140431fef1d4b932fc1c"
-  integrity sha512-a+TLjHYlr/ljeny9/YHJmYlmGoqBQ+t8OczREIc+q7ZYiHWkXU6hPduiIXxeWiDoabrQC51It2bqHNbGM+YbeA==
+react-native-maps@^1.26.6:
+  version "1.26.6"
+  resolved "https://registry.yarnpkg.com/react-native-maps/-/react-native-maps-1.26.6.tgz#dfdb9885ccb610d210bd07e9e5ea6229f2c6bb39"
+  integrity sha512-B8uuvkuLvlY+neS+vTZDl6WQ5QaB/XTElrIt7ofleHfXimfVpwmXIa5B1Y+hI6e+nm26OkEs93yPk+gEzqJZUQ==
   dependencies:
     "@types/geojson" "^7946.0.13"
 

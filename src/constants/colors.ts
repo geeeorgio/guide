@@ -14,6 +14,7 @@ export const COLORS = {
   transparentWhite: 'rgba(255, 255, 255, 0.04)',
   maxTransparentWhite: 'rgba(255, 255, 255, 0.02)',
   coordinatesTransparent: 'rgba(255, 255, 255, 0.62)',
+  halfTransparent: 'rgba(255, 255, 255, 0.5)',
 
   shadow: '#000000',
 };

@@ -75,7 +75,7 @@ export default CustomTabBar;
 const styles = StyleSheet.create({
   gradientWrapper: {
     position: 'absolute',
-    bottom: 28,
+    bottom: 7,
     left: 7,
     right: 7,
   },
