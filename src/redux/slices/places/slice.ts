@@ -12,6 +12,9 @@ const slice = createSlice({
     setSelectedPlace: (state, { payload }: PayloadAction<Place>) => {
       state.selectedPlace = payload;
     },
+    resetSelectedPlace: (state) => {
+      state.selectedPlace = undefined;
+    },
     toggleFavourite: (state, { payload }: PayloadAction<string>) => {
       const existingPlace = state.favourite.find(
         (place) => place.id === payload,
@@ -31,5 +34,6 @@ const slice = createSlice({
   },
 });
 
-export const { setSelectedPlace, toggleFavourite } = slice.actions;
+export const { setSelectedPlace, resetSelectedPlace, toggleFavourite } =
+  slice.actions;
 export const placesReducer = slice.reducer;

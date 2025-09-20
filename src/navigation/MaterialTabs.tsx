@@ -7,12 +7,14 @@ interface MaterialTabsProps {
   place: Place;
   interestingFact?: string;
   funFact?: string;
+  fromScreen?: string;
 }
 
 const MaterialTabs = ({
   place,
   interestingFact,
   funFact,
+  fromScreen,
 }: MaterialTabsProps) => {
   return (
     <MaterialTab.Navigator
@@ -23,7 +25,7 @@ const MaterialTabs = ({
         name="Details"
         options={{ title: 'Description' }}
         component={MaterialDetails}
-        initialParams={{ place }}
+        initialParams={{ place, fromScreen }}
       />
       <MaterialTab.Screen
         name="Fact"

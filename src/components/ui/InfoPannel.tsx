@@ -13,20 +13,24 @@ interface InfoPannelProps {
 const InfoPannel = ({ children }: InfoPannelProps) => {
   return (
     <GradientContainer extraStyle={styles.main}>
-      <Image
-        style={styles.guideImg}
-        source={require('../../assets/images/ASSISTANT2.png')}
-        resizeMode="cover"
-      />
-
-      <View style={styles.textContainer}>
-        {children}
-        <View style={styles.logoWrapper}>
+      <View style={styles.container}>
+        <View style={styles.imgWrapper}>
           <Image
-            style={styles.logoImg}
-            source={require('../../assets/images/LOGO2.png')}
+            style={styles.guideImg}
+            source={require('../../assets/images/ASSISTANT2.png')}
             resizeMode="cover"
           />
+        </View>
+
+        <View style={styles.textContainer}>
+          {children}
+          <View style={styles.logoWrapper}>
+            <Image
+              style={styles.logoImg}
+              source={require('../../assets/images/LOGO2.png')}
+              resizeMode="cover"
+            />
+          </View>
         </View>
       </View>
     </GradientContainer>
@@ -37,27 +41,33 @@ export default InfoPannel;
 
 const styles = StyleSheet.create({
   main: {
-    marginTop: 20,
+    marginVertical: 20,
+  },
+  container: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginBottom: 20,
+    justifyContent: 'space-evenly',
+    alignItems: 'flex-end',
+  },
+  imgWrapper: {
+    flex: 1,
   },
   guideImg: {
-    position: 'absolute',
-    left: -12,
-    top: -19,
-    width: 263,
-    height: 383,
+    zIndex: 1,
+    flex: 1,
+    width: '100%',
+    aspectRatio: 253 / 353,
+    marginLeft: -12,
     transform: [{ rotateY: '180deg' }],
     borderRadius: 22,
-    zIndex: 12,
   },
   textContainer: {
-    flex: 1,
-    flexShrink: 1,
-    marginLeft: 143,
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
     paddingTop: 27,
     paddingRight: 14,
+    paddingBottom: 23,
+    marginLeft: 144,
     gap: 56,
   },
   logoWrapper: {

@@ -1,22 +1,26 @@
 import React from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, Platform, StyleSheet, View } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
 
 import { CustomButton, CustomText } from 'src/components';
 import { COLORS } from 'src/constants/colors';
+import { FONTS } from 'src/constants/fonts';
 import type { OnboardingNavigationProp } from 'src/types/navigation/onboarding';
 
 const OnboardingScreen2 = () => {
   const navigation = useNavigation<OnboardingNavigationProp>();
   return (
     <View style={styles.container}>
-      <CustomText extraStyle={styles.header}>Interesting facts</CustomText>
-      <CustomText extraStyle={styles.description}>
-        And I will also share the stories and secrets of French regions. You
-        will learn why wine from one hill can differ from wine from the next,
-        and how local traditions affect its taste.
-      </CustomText>
+      <View>
+        <CustomText extraStyle={styles.header}>Interesting facts</CustomText>
+        <CustomText extraStyle={styles.description}>
+          And I will also share the stories and secrets of French regions. You
+          will learn why wine from one hill can differ from wine from the next,
+          and how local traditions affect its taste.
+        </CustomText>
+      </View>
+
       <Image
         source={require('../../assets/images/LOGO2.png')}
         style={styles.logoImage}
@@ -42,25 +46,33 @@ const styles = StyleSheet.create({
   header: {
     fontWeight: '700',
     fontSize: 24,
-    marginBottom: 20,
+    marginBottom: 9,
+    textTransform: 'uppercase',
   },
   description: {
     fontWeight: '400',
     fontSize: 16,
-    marginBottom: 30,
+    marginBottom: 70,
   },
   logoImage: {
     width: '100%',
     height: 340,
     borderRadius: 44,
     resizeMode: 'cover',
-    marginBottom: 20,
   },
   button: {
     backgroundColor: COLORS.accent,
-    borderRadius: 50,
-    paddingVertical: 15,
-    marginBottom: 40,
+    borderRadius: 15,
+    paddingVertical: 25,
+    paddingHorizontal: 81,
+    marginBottom: 24,
+
+    alignSelf: 'center',
   },
-  next: { color: COLORS.primaryDark, fontWeight: 600, fontSize: 20 },
+  next: {
+    color: COLORS.primaryDark,
+    fontWeight: 600,
+    fontSize: 20,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
+  },
 });

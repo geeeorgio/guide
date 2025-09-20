@@ -3,20 +3,23 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 import { COLORS } from 'src/constants/colors';
-import type { Place } from 'src/types';
+import type { NavigationFunction, Place } from 'src/types';
 
 import PlaceListItem from './PlaceListItem';
 
 interface PlacesListProps {
   places: Place[];
+  onNavigate: NavigationFunction;
 }
 
-const PlacesList = ({ places }: PlacesListProps) => {
+const PlacesList = ({ places, onNavigate }: PlacesListProps) => {
   return (
     <View style={styles.container}>
       <FlatList
         data={places}
-        renderItem={({ item }) => <PlaceListItem item={item} />}
+        renderItem={({ item }) => (
+          <PlaceListItem item={item} onNavigate={onNavigate} />
+        )}
         keyExtractor={(item) => item.id}
       ></FlatList>
 

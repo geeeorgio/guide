@@ -1,59 +1,34 @@
-import React, { useState } from 'react';
-import { TouchableWithoutFeedback, View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import React from 'react';
+import { Pressable, View } from 'react-native';
+import { useSelector } from 'react-redux';
 
 import { useNavigation } from '@react-navigation/native';
+import type { StackNavigationProp } from '@react-navigation/stack';
 
 import { GradientContainer, GuidePannel, MapCard } from 'src/components';
 import { selectPlaces } from 'src/redux/slices/places/selectors';
-import { setSelectedPlace } from 'src/redux/slices/places/slice';
-import type { Place } from 'src/types';
-import type { MainStackProp } from 'src/types/navigation/bottom';
+import type { HomeNavParamsList } from 'src/types/navigation/home';
 
 import { styles } from './styles';
 
 const HomeScreen = () => {
-  const dispatch = useDispatch();
-  const navigation = useNavigation<MainStackProp>();
+  const navigation = useNavigation<StackNavigationProp<HomeNavParamsList>>();
 
   const places = useSelector(selectPlaces);
 
-  const [isMapExpanded, setIsMapExpanded] = useState(false);
-
   const handleMapExpand = () => {
-    setIsMapExpanded(true);
-  };
-
-  const handleMarkerPress = (place: Place) => {
-    dispatch(setSelectedPlace(place));
-  };
-
-  const handleDetailsPress = (selected: Place) => {
-    if (selected) {
-      navigation.navigate('PlaceScreen', {
-        screen: 'PlaceDetailScreen',
-        params: { id: selected.id },
-      });
-    }
+    navigation.navigate('MainMap');
   };
 
   return (
     <View style={styles.container}>
-      {!isMapExpanded && <GuidePannel />}
+      <GuidePannel />
 
-      <TouchableWithoutFeedback onPress={handleMapExpand}>
-        <GradientContainer
-          extraStyle={
-            isMapExpanded ? styles.mapExpandedWrapper : styles.mapWrapper
-          }
-        >
-          <MapCard
-            data={places}
-            onMarkerPress={handleMarkerPress}
-            onDetailPress={handleDetailsPress}
-          />
-        </GradientContainer>
-      </TouchableWithoutFeedback>
+      <GradientContainer extraStyle={styles.mapWrapper}>
+        <Pressable style={{ flex: 1 }} onPress={handleMapExpand}>
+          <MapCard data={places} isInteractive={false} />
+        </Pressable>
+      </GradientContainer>
     </View>
   );
 };

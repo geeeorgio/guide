@@ -1,5 +1,8 @@
-import CustomIcon from 'src/components/ui/CustomIcon';
+import { Platform } from 'react-native';
+
+import { CustomIcon } from 'src/components';
 import { COLORS } from 'src/constants/colors';
+import { FONTS } from 'src/constants/fonts';
 import { PlaceDetailScreen, PlaceScreen } from 'src/screens/Place';
 import { PlacesStack } from 'src/types';
 
@@ -18,7 +21,8 @@ const PlacesNavigator = () => {
       <PlacesStack.Screen
         name="PlaceDetailScreen"
         component={PlaceDetailScreen}
-        options={{
+        options={({ route }) => ({
+          headerShown: true,
           headerTransparent: true,
           headerTitle: '',
           headerStatusBarHeight: 0,
@@ -26,14 +30,16 @@ const PlacesNavigator = () => {
           headerBackTitleStyle: {
             color: COLORS.white,
             fontWeight: 600,
+            fontFamily:
+              Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
             fontSize: 20,
             paddingLeft: 12,
           },
-          headerBackTruncatedTitle: 'Recomended place',
+          headerBackTruncatedTitle: route.params?.fromScreen,
           headerBackImage: () => (
             <CustomIcon name="back" width={36} height={36} />
           ),
-        }}
+        })}
       />
     </PlacesStack.Navigator>
   );

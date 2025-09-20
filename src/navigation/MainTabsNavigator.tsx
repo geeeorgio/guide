@@ -2,12 +2,12 @@ import React from 'react';
 
 import { CustomTabBar } from 'src/components';
 import FactsScreen from 'src/screens/Facts/FactsScreen';
-import HomeScreen from 'src/screens/Home/HomeScreen';
 import InfoScreen from 'src/screens/Info/InfoScreen';
-import SavedScreen from 'src/screens/Saved/SavedScreen';
 import { MainTabs } from 'src/types';
 
+import HomeNavigation from './HomeNavigation';
 import PlacesNavigator from './PlacesNavigator';
+import SavedNavigation from './SavedNavigation';
 
 const MainTabsNavigator = () => {
   return (
@@ -19,10 +19,10 @@ const MainTabsNavigator = () => {
       }}
       tabBar={(props) => <CustomTabBar {...props} />}
     >
-      <MainTabs.Screen name="HomeScreen" component={HomeScreen} />
+      <MainTabs.Screen name="HomeScreen" component={HomeNavigation} />
       <MainTabs.Screen name="PlaceScreen" component={PlacesNavigator} />
       <MainTabs.Screen name="FactsScreen" component={FactsScreen} />
-      <MainTabs.Screen name="SavedScreen" component={SavedScreen} />
+      <MainTabs.Screen name="SavedScreen" component={SavedNavigation} />
       <MainTabs.Screen name="InfoScreen" component={InfoScreen} />
     </MainTabs.Navigator>
   );

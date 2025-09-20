@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RouteProp } from '@react-navigation/native';
@@ -7,6 +7,7 @@ import { useRoute } from '@react-navigation/native';
 
 import { CustomButton, CustomIcon, CustomText } from 'src/components';
 import { COLORS } from 'src/constants/colors';
+import { FONTS } from 'src/constants/fonts';
 import { toggleMap } from 'src/redux/slices/map/slice';
 import { selectIsFavourite } from 'src/redux/slices/places/selectors';
 import { toggleFavourite } from 'src/redux/slices/places/slice';
@@ -21,7 +22,7 @@ const MaterialDetails = () => {
 
   const route = useRoute<MaterialDetailsRoteProp>();
 
-  const { place } = route.params;
+  const { place, fromScreen } = route.params;
   const isFavourite = useSelector(selectIsFavourite(place.id));
 
   useEffect(() => {}, [isFavourite]);
@@ -35,9 +36,11 @@ const MaterialDetails = () => {
       <CustomText extraStyle={styles.title}>{place.description}</CustomText>
 
       <View style={styles.btnContainer}>
-        <CustomButton extraStyle={styles.btn} handlePress={toogleMapOpen}>
-          <CustomText extraStyle={styles.openBtn}>Open on map</CustomText>
-        </CustomButton>
+        {fromScreen !== 'MapScreen' && (
+          <CustomButton extraStyle={styles.btn} handlePress={toogleMapOpen}>
+            <CustomText extraStyle={styles.openBtn}>Open on map</CustomText>
+          </CustomButton>
+        )}
         <CustomButton
           extraStyle={styles.btn}
           handlePress={() => dispatch(toggleFavourite(place.id))}
@@ -87,5 +90,6 @@ const styles = StyleSheet.create({
     color: COLORS.primaryDark,
     fontWeight: 600,
     fontSize: 15,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
   },
 });

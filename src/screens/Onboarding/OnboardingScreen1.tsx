@@ -1,14 +1,24 @@
 import React from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, Platform, StyleSheet, View } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
 
+import images from 'src/assets/images/places/images';
 import { CustomButton, CustomText } from 'src/components';
 import { COLORS } from 'src/constants/colors';
+import { FONTS } from 'src/constants/fonts';
 import type { OnboardingNavigationProp } from 'src/types/navigation/onboarding';
 
 const OnboardingScreen1 = () => {
   const navigation = useNavigation<OnboardingNavigationProp>();
+
+  const imgs = [
+    images['Blanc.png'],
+    images['Conti.png'],
+    images['Margaux.png'],
+    images['Pape.png'],
+  ];
+
   return (
     <View style={styles.container}>
       <View style={styles.content}>
@@ -24,16 +34,13 @@ const OnboardingScreen1 = () => {
             {Array.from({ length: 3 }).map((_, index) => (
               <Image
                 key={index + 'aa2'}
-                source={require('../../assets/images/places/ChampagneTaittinger.png')}
+                source={imgs[index]}
                 style={styles.image}
               />
             ))}
           </View>
           <View style={styles.one}>
-            <Image
-              source={require('../../assets/images/places/MaisonVeuveClicquot.png')}
-              style={styles.imageOne}
-            />
+            <Image source={imgs[imgs.length - 1]} style={styles.imageOne} />
           </View>
         </View>
       </View>
@@ -61,12 +68,13 @@ const styles = StyleSheet.create({
   header: {
     fontWeight: '700',
     fontSize: 24,
-    marginBottom: 20,
+    marginBottom: 9,
+    textTransform: 'uppercase',
   },
   description: {
     fontWeight: '400',
     fontSize: 16,
-    marginBottom: 30,
+    marginBottom: 50,
   },
   imageGrid: {
     flexDirection: 'row',
@@ -82,9 +90,15 @@ const styles = StyleSheet.create({
   imageOne: { flex: 1, width: '100%', borderRadius: 15 },
   button: {
     backgroundColor: COLORS.accent,
-    borderRadius: 50,
-    paddingVertical: 15,
-    marginBottom: 40,
+    paddingVertical: 25,
+    paddingHorizontal: 74,
+    marginBottom: 24,
+    alignSelf: 'center',
   },
-  next: { color: COLORS.primaryDark, fontWeight: 600, fontSize: 20 },
+  next: {
+    color: COLORS.primaryDark,
+    fontWeight: 600,
+    fontSize: 20,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
+  },
 });

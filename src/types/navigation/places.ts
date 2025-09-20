@@ -3,7 +3,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 
 export type PlacesStackParamsList = {
   MainPlaceScreen: undefined;
-  PlaceDetailScreen: { id: string };
+  PlaceDetailScreen: { id: string; fromScreen?: string };
 };
 
 export type PlacesStackNavigationProp = StackNavigationProp<

@@ -6,6 +6,8 @@ import { OnboardingStack } from './navigation/onboarding';
 import { PlacesStack } from './navigation/places';
 import { RootStack } from './navigation/root';
 
+export type NavigationFunction = (id: string) => void;
+
 export {
   MainTabs,
   MaterialParamsList,

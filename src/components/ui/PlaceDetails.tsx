@@ -1,7 +1,9 @@
 import React from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, Platform, StyleSheet, View } from 'react-native';
 
+import images from 'src/assets/images/places/images';
 import { COLORS } from 'src/constants/colors';
+import { FONTS } from 'src/constants/fonts';
 import type { Place } from 'src/types';
 
 import CustomText from './CustomText';
@@ -12,14 +14,12 @@ interface PlaceDetailsProps {
 }
 
 const PlaceDetails = ({ place }: PlaceDetailsProps) => {
+  const imageName = place.imageUrl;
+  const source = images[imageName];
   return (
     <>
       <View style={styles.imgWrapper}>
-        <Image
-          style={styles.img}
-          resizeMode="cover"
-          source={require('../../assets/images/places/ChampagneTaittinger.png')}
-        />
+        <Image style={styles.img} resizeMode="cover" source={source} />
       </View>
       <View style={styles.description}>
         <CustomText extraStyle={styles.text}>{place?.name}</CustomText>
@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
     borderRadius: 15,
   },
   description: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     paddingTop: 17,
     paddingBottom: 12,
@@ -54,5 +55,6 @@ const styles = StyleSheet.create({
     fontWeight: 700,
     fontSize: 12,
     marginBottom: 25,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainMedium : FONTS.main,
   },
 });

@@ -1,9 +1,8 @@
 import React from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, Platform, StyleSheet, View } from 'react-native';
 import { useDispatch } from 'react-redux';
 
-import { useNavigation } from '@react-navigation/native';
-
+import images from 'src/assets/images/places/images';
 import {
   CustomButton,
   CustomIcon,
@@ -11,15 +10,15 @@ import {
   GradientContainer,
 } from 'src/components';
 import { COLORS } from 'src/constants/colors';
+import { FONTS } from 'src/constants/fonts';
 import { completeOnboarding } from 'src/redux/slices/onboarding/slice';
-import type { RootStackNavigationProp } from 'src/types/navigation/root';
 
 const OnboardingScreen3 = () => {
   const dispatch = useDispatch();
-  const navigation = useNavigation<RootStackNavigationProp>();
+
+  const img = images['Margaux.png'];
 
   const handleOnboardingEnd = () => {
-    navigation.navigate('MainTabs');
     dispatch(completeOnboarding());
   };
   return (
@@ -28,18 +27,18 @@ const OnboardingScreen3 = () => {
         <CustomText extraStyle={styles.header}>Save a favorite</CustomText>
         <CustomText extraStyle={styles.description}>
           To make sure you don't lose anything, you can save your favorite
-          places to your personal collection. And my unique selection "Taste of
-          the moment" will show you a new place every week that will make you
-          fall in love with it from the first sip.
+          places to your personal collection. And my unique selection{' '}
+          <CustomText extraStyle={styles.taste}>
+            "Taste of the moment"
+          </CustomText>{' '}
+          will show you a new place every week that will make you fall in love
+          with it from the first sip.
         </CustomText>
       </View>
       <GradientContainer>
         <View style={styles.gradiWrapper}>
           <View>
-            <Image
-              source={require('../../assets/images/places/MaisonVeuveClicquot.png')}
-              style={styles.cardImage}
-            />
+            <Image source={img} style={styles.cardImage} />
           </View>
           <View style={styles.ratingAndLikeContainer}>
             <View style={styles.starsContainer}>
@@ -48,8 +47,8 @@ const OnboardingScreen3 = () => {
                   key={index}
                   name="star"
                   fill={COLORS.accent}
-                  width={24}
-                  height={24}
+                  width={29}
+                  height={29}
                 />
               ))}
             </View>
@@ -60,9 +59,9 @@ const OnboardingScreen3 = () => {
             >
               <CustomIcon
                 name="SavedScreen"
-                stroke={COLORS.primaryDark}
-                width={24}
-                height={24}
+                stroke={COLORS.primary}
+                width={29}
+                height={29}
               />
             </CustomButton>
           </View>
@@ -89,11 +88,16 @@ const styles = StyleSheet.create({
   header: {
     fontWeight: 700,
     fontSize: 24,
-    marginBottom: 20,
+    marginBottom: 9,
+    textTransform: 'uppercase',
   },
   description: {
     fontWeight: 400,
     fontSize: 16,
+  },
+  taste: {
+    fontWeight: 600,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
   },
   gradiWrapper: { padding: 20, gap: 20 },
   cardImage: {
@@ -115,9 +119,16 @@ const styles = StyleSheet.create({
   fakeBtn: { padding: 15 },
   button: {
     backgroundColor: COLORS.accent,
-    borderRadius: 50,
-    paddingVertical: 15,
-    marginBottom: 50,
+    borderRadius: 15,
+    paddingVertical: 25,
+    paddingHorizontal: 81,
+    marginBottom: 24,
+    alignSelf: 'center',
   },
-  next: { color: COLORS.primaryDark, fontWeight: 600, fontSize: 20 },
+  next: {
+    color: COLORS.primaryDark,
+    fontWeight: 600,
+    fontSize: 20,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
+  },
 });

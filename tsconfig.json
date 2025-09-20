@@ -16,5 +16,5 @@
     "experimentalDecorators": true,
     "baseUrl": "."
   },
-  "include": ["index.js", "src", "declarations.d.ts"]
+  "include": ["index.js", "src", "declarations.d.ts", "src/navigation/.tsx"]
 }

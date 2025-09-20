@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import {
   SafeAreaView,
   useSafeAreaInsets,
@@ -32,7 +32,8 @@ type PlaceDetailRouteProp = RouteProp<
 const PlaceDetailScreen = () => {
   const dispatch = useDispatch();
   const route = useRoute<PlaceDetailRouteProp>();
-  const { id } = route.params;
+  const { id, fromScreen } = route.params;
+
   const selectedItem = useSelector(selectPlaceById(id));
 
   const isMapShown = useSelector(selectIsMapOpen);
@@ -48,18 +49,17 @@ const PlaceDetailScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <GradientContainer
-        extraStyle={[styles.container, { marginBottom: insets.bottom + 80 }]}
+        extraStyle={[
+          styles.container,
+          {
+            marginBottom:
+              Platform.OS === 'ios' ? insets.bottom + 80 : insets.bottom + 100,
+          },
+        ]}
       >
         {isMapShown ? (
           <View style={styles.mapContainer}>
-            <MapCard
-              place={selectedItem}
-              coords={{
-                ...selectedItem.coordinates,
-                longitudeDelta: 5.5,
-                latitudeDelta: 5.5,
-              }}
-            />
+            <MapCard place={selectedItem} />
             <CustomButton
               extraStyle={styles.closeMapBtn}
               handlePress={toogleMapOpen}
@@ -79,6 +79,7 @@ const PlaceDetailScreen = () => {
               place={selectedItem}
               funFact={selectedItem.funFact}
               interestingFact={selectedItem.interestingFact}
+              fromScreen={fromScreen}
             />
           </View>
         )}

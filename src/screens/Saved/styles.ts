@@ -1,6 +1,7 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import { COLORS } from 'src/constants/colors';
+import { FONTS } from 'src/constants/fonts';
 
 export const styles = StyleSheet.create({
   container: {
@@ -10,7 +11,6 @@ export const styles = StyleSheet.create({
   },
   guideText: {
     fontSize: 14,
-    textAlign: 'center',
     fontWeight: '500',
   },
   contentWrapper: {
@@ -18,8 +18,9 @@ export const styles = StyleSheet.create({
     marginTop: 80,
   },
   noSavedText: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: COLORS.semiTransparentWhite,
+    fontSize: 20,
+    fontWeight: 600,
+    color: COLORS.white,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
   },
 });

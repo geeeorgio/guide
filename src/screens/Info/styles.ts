@@ -1,6 +1,7 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import { COLORS } from 'src/constants/colors';
+import { FONTS } from 'src/constants/fonts';
 
 export const styles = StyleSheet.create({
   container: { flex: 1 },
@@ -8,6 +9,7 @@ export const styles = StyleSheet.create({
     textAlign: 'right',
     fontSize: 12,
     fontWeight: 600,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
   },
   btnWrapper: {
     justifyContent: 'center',
@@ -32,5 +34,6 @@ export const styles = StyleSheet.create({
     color: COLORS.black,
     fontSize: 12,
     fontWeight: 600,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainBold : FONTS.main,
   },
 });

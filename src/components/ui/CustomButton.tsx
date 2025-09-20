@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.44,
     shadowRadius: 6.27,
 
-    elevation: 10,
+    elevation: 11,
   },
   btnPressed: {
     opacity: 0.8,

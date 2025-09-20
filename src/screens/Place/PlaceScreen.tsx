@@ -2,11 +2,25 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSelector } from 'react-redux';
 
+import { useNavigation } from '@react-navigation/native';
+import type { StackNavigationProp } from '@react-navigation/stack';
+
 import { CustomText, GuidePannel, PlacesList } from 'src/components';
 import { selectPlaces } from 'src/redux/slices/places/selectors';
+import type { PlacesStackParamsList } from 'src/types/navigation/places';
 
 const PlaceScreen = () => {
   const placesList = useSelector(selectPlaces);
+  const navigation =
+    useNavigation<StackNavigationProp<PlacesStackParamsList>>();
+
+  const handleNavigateToDetails = (id: string) => {
+    navigation.navigate('PlaceDetailScreen', {
+      id: id,
+      fromScreen: 'Recomended place',
+    });
+  };
+
   return (
     <View style={styles.container}>
       <GuidePannel>
@@ -16,7 +30,7 @@ const PlaceScreen = () => {
       </GuidePannel>
 
       <CustomText extraStyle={styles.header}>Recomended place</CustomText>
-      <PlacesList places={placesList} />
+      <PlacesList places={placesList} onNavigate={handleNavigateToDetails} />
     </View>
   );
 };
