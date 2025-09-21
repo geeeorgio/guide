@@ -66,10 +66,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    fontWeight: '700',
+    fontWeight: 700,
     fontSize: 24,
     marginBottom: 9,
     textTransform: 'uppercase',
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
   },
   description: {
     fontWeight: '400',

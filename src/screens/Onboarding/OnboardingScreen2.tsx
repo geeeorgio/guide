@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     marginBottom: 9,
     textTransform: 'uppercase',
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
   },
   description: {
     fontWeight: '400',

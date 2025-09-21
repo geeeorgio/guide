@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   btnUnlike: { paddingHorizontal: 11 },
   btnText: {
     color: COLORS.primaryDark,
-    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainBold : FONTS.main,
     fontWeight: 600,
     fontSize: 15,
   },

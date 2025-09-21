@@ -1,11 +1,12 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useSelector } from 'react-redux';
 
 import { useNavigation } from '@react-navigation/native';
 import type { StackNavigationProp } from '@react-navigation/stack';
 
 import { CustomText, GuidePannel, PlacesList } from 'src/components';
+import { FONTS } from 'src/constants/fonts';
 import { selectPlaces } from 'src/redux/slices/places/selectors';
 import type { PlacesStackParamsList } from 'src/types/navigation/places';
 
@@ -50,6 +51,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     marginTop: 35,
     marginBottom: 20,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
   },
   list: { flex: 1 },
 });

@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   header: {
-    fontWeight: '700',
+    fontWeight: 700,
     fontSize: 24,
     fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
     textTransform: 'uppercase',

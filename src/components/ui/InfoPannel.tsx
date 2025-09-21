@@ -45,8 +45,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-evenly',
     alignItems: 'flex-end',
   },
   imgWrapper: {
@@ -55,19 +53,18 @@ const styles = StyleSheet.create({
   guideImg: {
     zIndex: 1,
     flex: 1,
-    width: '100%',
-    aspectRatio: 253 / 353,
+    width: '150%',
     marginLeft: -12,
     transform: [{ rotateY: '180deg' }],
-    borderRadius: 22,
+    borderBottomLeftRadius: 22,
   },
   textContainer: {
-    justifyContent: 'flex-start',
+    flex: 1,
+    justifyContent: 'space-between',
     alignItems: 'flex-start',
     paddingTop: 27,
     paddingRight: 14,
     paddingBottom: 23,
-    marginLeft: 144,
     gap: 56,
   },
   logoWrapper: {
@@ -79,7 +76,6 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.44,
     shadowRadius: 6.27,
-
     elevation: 10,
   },
   logoImg: {

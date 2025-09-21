@@ -15,7 +15,7 @@ interface GuidePannelProps {
 const GuidePannel = ({ children }: GuidePannelProps) => {
   return (
     <View style={styles.container}>
-      <GradientContainer extraStyle={styles.gradientBackground}>
+      <GradientContainer extraStyle={styles.gradientContainer}>
         <View style={styles.transparentWrapper}>
           <CustomText extraStyle={styles.guide}>Your guide</CustomText>
           <CustomText extraStyle={[styles.guide, styles.guideTransparent]}>
@@ -27,7 +27,7 @@ const GuidePannel = ({ children }: GuidePannelProps) => {
         </View>
       </GradientContainer>
 
-      <View style={styles.contentRow}>
+      <View style={styles.overlayContainer}>
         <Image
           style={styles.guideImg}
           source={require('../../assets/images/ASSISTANT2.png')}
@@ -35,7 +35,9 @@ const GuidePannel = ({ children }: GuidePannelProps) => {
         />
 
         <View style={styles.content}>
-          {children || <CustomText extraStyle={styles.text}>Annete</CustomText>}
+          {children || (
+            <CustomText extraStyle={styles.text}>Annette</CustomText>
+          )}
           <View style={styles.logoWrapper}>
             <Image
               style={styles.logoImg}
@@ -53,26 +55,24 @@ export default GuidePannel;
 
 const styles = StyleSheet.create({
   container: {
-    position: 'relative',
     width: '100%',
+    height: 288,
+    position: 'relative',
   },
-  gradientBackground: {
-    position: 'absolute',
-    top: 84,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 1,
+  gradientContainer: {
+    ...StyleSheet.absoluteFillObject,
+    marginTop: 84,
   },
   transparentWrapper: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'space-around',
+    justifyContent: 'center',
     paddingHorizontal: 18,
+    paddingTop: Platform.OS === 'android' ? 20 : 0,
   },
   guide: {
     color: COLORS.semiTransparentWhite,
-    fontWeight: 600,
+    fontWeight: '600',
     fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
     fontSize: 48,
     textTransform: 'uppercase',
@@ -83,29 +83,36 @@ const styles = StyleSheet.create({
   guideMaxTransparent: {
     color: COLORS.maxTransparentWhite,
   },
-  contentRow: {
+  overlayContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     flexDirection: 'row',
     alignItems: 'flex-end',
-    paddingRight: 18,
-    paddingTop: 20,
     zIndex: 2,
   },
   guideImg: {
-    flex: 1,
-    width: '100%',
-    aspectRatio: 208 / 288,
+    position: 'absolute',
+    left: -5,
+    bottom: 0,
+    height: '100%',
+    width: '65%',
     transform: [{ rotateY: '180deg' }],
-    borderBottomLeftRadius: 28,
   },
   content: {
     flex: 1,
-    justifyContent: 'space-between',
+    marginLeft: '55%',
+    justifyContent: 'flex-end',
+    alignItems: 'flex-end',
     marginBottom: 16,
+    paddingRight: 18,
   },
   text: {
     textAlign: 'right',
     fontSize: 24,
-    fontWeight: 500,
+    fontWeight: '500',
     fontFamily: Platform.OS === 'android' ? FONTS.mainMedium : FONTS.main,
     color: COLORS.white,
   },
@@ -118,7 +125,6 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.4,
     shadowRadius: 10,
-
     elevation: 6,
     marginTop: 16,
   },

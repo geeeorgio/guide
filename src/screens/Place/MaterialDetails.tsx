@@ -90,6 +90,6 @@ const styles = StyleSheet.create({
     color: COLORS.primaryDark,
     fontWeight: 600,
     fontSize: 15,
-    fontFamily: Platform.OS === 'android' ? FONTS.mainSemibold : FONTS.main,
+    fontFamily: Platform.OS === 'android' ? FONTS.mainBold : FONTS.main,
   },
 });
